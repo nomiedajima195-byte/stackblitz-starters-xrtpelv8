@@ -38,12 +38,15 @@ export default function RectaV01() {
     reader.onload = (event) => {
       const imageUrl = event.target?.result as string;
       const id = `${Date.now()}`;
-      setSideCells(prev:any=> ({
+      setSideCells((prev: any) => ({
         ...prev,
-        [viewingSideParentId]: [...(prev[viewingSideParentId] || []), { id, imageUrl }]
+        [viewingSideParentId as string]: [
+          ...((prev as any)[viewingSideParentId as string] || []),
+          { id, imageUrl }
+        ]
       }));
     };
-    reader.readAsDataURL(file);
+    reader.readAsDataURL(file)
   };
 
   const currentSideCells = viewingSideParentId ? (sideCells[viewingSideParentId] || []) : [];
