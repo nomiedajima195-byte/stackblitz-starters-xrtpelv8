@@ -38,7 +38,7 @@ export default function RectaV01() {
     reader.onload = (event) => {
       const imageUrl = event.target?.result as string;
       const id = `${Date.now()}`;
-      setSideCells(prev => ({
+      setSideCells(prev:any=> ({
         ...prev,
         [viewingSideParentId]: [...(prev[viewingSideParentId] || []), { id, imageUrl }]
       }));
